@@ -4,8 +4,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - run: git clone --depth 1 https://github.com/${{ github.repository }} .
+      - run: git clone --depth 1 https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} .
       - run: unzip -o neurosad.zip -d project
+      - run: python3 project/pack.py
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
